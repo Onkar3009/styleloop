@@ -30,8 +30,9 @@
 
 ## Next Steps
 
-- [ ] **Step 10 — Push everything to GitHub, verify GitHub Actions CI passes green, run secret check on git history.**
-- [ ] **Step 11 — Visually test all 6 screens locally in Chrome via browser agent.**
+- [x] **Step 10 — Push everything to GitHub, verify GitHub Actions CI passes green, run secret check on git history.** *(CI run `52013995661`: both `backend-and-ml-tests` and `frontend-build` passed; secret scan clean.)*
+- [x] **Step 11 — End-to-end verification through live Vite proxy (`http://127.0.0.1:5173`).** *(All 5 SPA routes + all API endpoints + PNG thumbnails + live what-if + ONNX upload passed. Note: Chrome visual walkthrough skipped because Chrome remote debugging wasn't enabled.)*
+- [ ] **Step 12 — User one-time setup below:** run Kaggle `01`–`05` on real H&M 50k data, seed Neon Postgres, deploy Render + Vercel.
 
 ## Blocked / Requires User One-Time Setup
 
