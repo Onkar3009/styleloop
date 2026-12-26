@@ -26,8 +26,8 @@ access_token
 *.key
 
 # Raw datasets, real customer rows, and downloaded product images
-data/
-raw_data/
+/data/
+/raw_data/
 *.zip
 *.tar.gz
 *.parquet
