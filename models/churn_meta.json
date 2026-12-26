@@ -1,0 +1,619 @@
+{
+  "data_source": "synthetic_demo",
+  "feature_names": [
+    "days_since_last_purchase",
+    "purchase_days_30d",
+    "purchase_days_90d",
+    "purchase_days_180d",
+    "total_spend",
+    "avg_spend",
+    "items_bought",
+    "avg_gap_days",
+    "days_since_first_purchase",
+    "online_share",
+    "unique_categories",
+    "fav_department_code",
+    "spend_trend_90v90",
+    "age",
+    "club_status_code",
+    "news_freq_code"
+  ],
+  "numeric_features_only": [
+    "days_since_last_purchase",
+    "purchase_days_30d",
+    "purchase_days_90d",
+    "purchase_days_180d",
+    "total_spend",
+    "avg_spend",
+    "items_bought",
+    "avg_gap_days",
+    "days_since_first_purchase",
+    "online_share",
+    "unique_categories",
+    "fav_department_code",
+    "spend_trend_90v90",
+    "age"
+  ],
+  "status_features": [
+    "club_status_code",
+    "news_freq_code"
+  ],
+  "vocabs": {
+    "department_name": {
+      "Blouse & Shirt": 0,
+      "Denim": 1,
+      "Dress": 2,
+      "Jersey": 3,
+      "Knitwear": 4,
+      "Outerwear": 5,
+      "Skirt": 6,
+      "Tailoring": 7,
+      "Trouser": 8
+    },
+    "club_member_status": {
+      "ACTIVE": 0,
+      "LEFT CLUB": 1,
+      "PRE-CREATE": 2
+    },
+    "fashion_news_frequency": {
+      "Monthly": 0,
+      "NONE": 1,
+      "Regularly": 2
+    }
+  },
+  "feature_medians": {
+    "days_since_last_purchase": 42.0,
+    "purchase_days_30d": 0.0,
+    "purchase_days_90d": 1.0,
+    "purchase_days_180d": 2.0,
+    "total_spend": 0.2689,
+    "avg_spend": 0.0527,
+    "items_bought": 5.0,
+    "avg_gap_days": 44.3333,
+    "days_since_first_purchase": 184.0,
+    "online_share": 0.6667,
+    "unique_categories": 3.0,
+    "fav_department_code": 4.0,
+    "spend_trend_90v90": 0.2846,
+    "age": 32.0,
+    "club_status_code": 0.0,
+    "news_freq_code": 1.0
+  },
+  "best_iteration": 15,
+  "train_snapshots": [
+    "2019-09-01",
+    "2019-11-01",
+    "2020-01-01"
+  ],
+  "val_snapshot": "2020-03-01",
+  "test_snapshot": "2020-07-01",
+  "snapshot_stats": [
+    {
+      "split": "train",
+      "snapshot_date": "2019-09-01",
+      "n_customers": 620,
+      "churn_rate": 0.4242,
+      "avg_spend": 0.1052,
+      "note": ""
+    },
+    {
+      "split": "train",
+      "snapshot_date": "2019-11-01",
+      "n_customers": 720,
+      "churn_rate": 0.4458,
+      "avg_spend": 0.1004,
+      "note": ""
+    },
+    {
+      "split": "train",
+      "snapshot_date": "2020-01-01",
+      "n_customers": 741,
+      "churn_rate": 0.4831,
+      "avg_spend": 0.0905,
+      "note": "Early 2020 overlaps COVID-19 disruption."
+    },
+    {
+      "split": "validation",
+      "snapshot_date": "2020-03-01",
+      "n_customers": 711,
+      "churn_rate": 0.5513,
+      "avg_spend": 0.0807,
+      "note": "Overlaps initial COVID-19 period (Mar-Apr 2020)."
+    },
+    {
+      "split": "test",
+      "snapshot_date": "2020-07-01",
+      "n_customers": 590,
+      "churn_rate": 0.5339,
+      "avg_spend": 0.0687,
+      "note": "Held out; evaluated once after tuning on validation."
+    }
+  ],
+  "feature_importance_gain": [
+    {
+      "feature": "days_since_last_purchase",
+      "gain": 261.41
+    },
+    {
+      "feature": "days_since_first_purchase",
+      "gain": 190.91
+    },
+    {
+      "feature": "avg_gap_days",
+      "gain": 180.7
+    },
+    {
+      "feature": "unique_categories",
+      "gain": 171.49
+    },
+    {
+      "feature": "spend_trend_90v90",
+      "gain": 167.27
+    },
+    {
+      "feature": "items_bought",
+      "gain": 126.03
+    },
+    {
+      "feature": "avg_spend",
+      "gain": 115.79
+    },
+    {
+      "feature": "age",
+      "gain": 95.69
+    },
+    {
+      "feature": "total_spend",
+      "gain": 91.8
+    },
+    {
+      "feature": "fav_department_code",
+      "gain": 72.47
+    },
+    {
+      "feature": "online_share",
+      "gain": 62.16
+    },
+    {
+      "feature": "club_status_code",
+      "gain": 19.03
+    },
+    {
+      "feature": "news_freq_code",
+      "gain": 12.28
+    },
+    {
+      "feature": "purchase_days_30d",
+      "gain": 8.3
+    },
+    {
+      "feature": "purchase_days_90d",
+      "gain": 5.84
+    },
+    {
+      "feature": "purchase_days_180d",
+      "gain": 0.0
+    }
+  ],
+  "models": {
+    "majority_baseline": {
+      "label": "Always Majority",
+      "validation": {
+        "roc_auc": 0.5,
+        "pr_auc": 0.5513,
+        "top10_precision": 0.5833,
+        "top10_recall": 0.1071,
+        "brier_score": 0.2571,
+        "calibration_curve": [
+          {
+            "predicted": 0.4527,
+            "actual": 0.5513
+          }
+        ],
+        "positive_rate": 0.5513,
+        "n_samples": 711,
+        "leakage_warning": false
+      },
+      "test": {
+        "roc_auc": 0.5,
+        "pr_auc": 0.5339,
+        "top10_precision": 0.5593,
+        "top10_recall": 0.1048,
+        "brier_score": 0.2554,
+        "calibration_curve": [
+          {
+            "predicted": 0.4527,
+            "actual": 0.5339
+          }
+        ],
+        "positive_rate": 0.5339,
+        "n_samples": 590,
+        "leakage_warning": false
+      }
+    },
+    "recency_only": {
+      "label": "Recency-Only Rule",
+      "validation": {
+        "roc_auc": 0.4542,
+        "pr_auc": 0.5014,
+        "top10_precision": 0.3889,
+        "top10_recall": 0.0714,
+        "brier_score": 0.2583,
+        "calibration_curve": [
+          {
+            "predicted": 0.4289,
+            "actual": 0.4778
+          },
+          {
+            "predicted": 0.4379,
+            "actual": 0.618
+          },
+          {
+            "predicted": 0.4451,
+            "actual": 0.6667
+          },
+          {
+            "predicted": 0.4503,
+            "actual": 0.6067
+          },
+          {
+            "predicted": 0.4543,
+            "actual": 0.5889
+          },
+          {
+            "predicted": 0.4581,
+            "actual": 0.573
+          },
+          {
+            "predicted": 0.4612,
+            "actual": 0.4494
+          },
+          {
+            "predicted": 0.4641,
+            "actual": 0.4235
+          }
+        ],
+        "positive_rate": 0.5513,
+        "n_samples": 711,
+        "leakage_warning": false
+      },
+      "test": {
+        "roc_auc": 0.4507,
+        "pr_auc": 0.4939,
+        "top10_precision": 0.4237,
+        "top10_recall": 0.0794,
+        "brier_score": 0.2571,
+        "calibration_curve": [
+          {
+            "predicted": 0.4272,
+            "actual": 0.5733
+          },
+          {
+            "predicted": 0.4361,
+            "actual": 0.5455
+          },
+          {
+            "predicted": 0.4434,
+            "actual": 0.6056
+          },
+          {
+            "predicted": 0.4497,
+            "actual": 0.6081
+          },
+          {
+            "predicted": 0.4545,
+            "actual": 0.4658
+          },
+          {
+            "predicted": 0.4584,
+            "actual": 0.5125
+          },
+          {
+            "predicted": 0.462,
+            "actual": 0.5652
+          },
+          {
+            "predicted": 0.4644,
+            "actual": 0.3944
+          }
+        ],
+        "positive_rate": 0.5339,
+        "n_samples": 590,
+        "leakage_warning": false
+      }
+    },
+    "logistic_regression": {
+      "label": "Logistic Regression (C=1.0)",
+      "validation": {
+        "roc_auc": 0.5761,
+        "pr_auc": 0.6073,
+        "top10_precision": 0.5833,
+        "top10_recall": 0.1071,
+        "brier_score": 0.2557,
+        "calibration_curve": [
+          {
+            "predicted": 0.2886,
+            "actual": 0.4494
+          },
+          {
+            "predicted": 0.3696,
+            "actual": 0.5169
+          },
+          {
+            "predicted": 0.4111,
+            "actual": 0.4719
+          },
+          {
+            "predicted": 0.4402,
+            "actual": 0.4831
+          },
+          {
+            "predicted": 0.4622,
+            "actual": 0.6023
+          },
+          {
+            "predicted": 0.4874,
+            "actual": 0.5843
+          },
+          {
+            "predicted": 0.5206,
+            "actual": 0.6854
+          },
+          {
+            "predicted": 0.5796,
+            "actual": 0.618
+          }
+        ],
+        "positive_rate": 0.5513,
+        "n_samples": 711,
+        "leakage_warning": false
+      },
+      "test": {
+        "roc_auc": 0.5934,
+        "pr_auc": 0.6415,
+        "top10_precision": 0.7458,
+        "top10_recall": 0.1397,
+        "brier_score": 0.2495,
+        "calibration_curve": [
+          {
+            "predicted": 0.2532,
+            "actual": 0.3378
+          },
+          {
+            "predicted": 0.3434,
+            "actual": 0.527
+          },
+          {
+            "predicted": 0.3928,
+            "actual": 0.5479
+          },
+          {
+            "predicted": 0.4315,
+            "actual": 0.5541
+          },
+          {
+            "predicted": 0.4661,
+            "actual": 0.527
+          },
+          {
+            "predicted": 0.5058,
+            "actual": 0.4795
+          },
+          {
+            "predicted": 0.5465,
+            "actual": 0.5541
+          },
+          {
+            "predicted": 0.6071,
+            "actual": 0.7432
+          }
+        ],
+        "positive_rate": 0.5339,
+        "n_samples": 590,
+        "leakage_warning": false
+      }
+    },
+    "lightgbm_full": {
+      "label": "LightGBM (All Features)",
+      "params": {
+        "num_leaves": 15,
+        "learning_rate": 0.03,
+        "min_child_samples": 40,
+        "colsample_bytree": 0.9,
+        "best_iteration": 15
+      },
+      "validation": {
+        "roc_auc": 0.607,
+        "pr_auc": 0.6596,
+        "top10_precision": 0.6806,
+        "top10_recall": 0.125,
+        "brier_score": 0.2527,
+        "calibration_curve": [
+          {
+            "predicted": 0.3843,
+            "actual": 0.4382
+          },
+          {
+            "predicted": 0.4146,
+            "actual": 0.4494
+          },
+          {
+            "predicted": 0.431,
+            "actual": 0.4719
+          },
+          {
+            "predicted": 0.4406,
+            "actual": 0.5579
+          },
+          {
+            "predicted": 0.4496,
+            "actual": 0.5854
+          },
+          {
+            "predicted": 0.4624,
+            "actual": 0.5393
+          },
+          {
+            "predicted": 0.4791,
+            "actual": 0.6629
+          },
+          {
+            "predicted": 0.5124,
+            "actual": 0.7079
+          }
+        ],
+        "positive_rate": 0.5513,
+        "n_samples": 711,
+        "leakage_warning": false
+      },
+      "test": {
+        "roc_auc": 0.6126,
+        "pr_auc": 0.6639,
+        "top10_precision": 0.7797,
+        "top10_recall": 0.146,
+        "brier_score": 0.2501,
+        "calibration_curve": [
+          {
+            "predicted": 0.3779,
+            "actual": 0.4459
+          },
+          {
+            "predicted": 0.4124,
+            "actual": 0.413
+          },
+          {
+            "predicted": 0.426,
+            "actual": 0.5312
+          },
+          {
+            "predicted": 0.4338,
+            "actual": 0.5077
+          },
+          {
+            "predicted": 0.4447,
+            "actual": 0.4324
+          },
+          {
+            "predicted": 0.4584,
+            "actual": 0.5616
+          },
+          {
+            "predicted": 0.4816,
+            "actual": 0.6622
+          },
+          {
+            "predicted": 0.5142,
+            "actual": 0.7432
+          }
+        ],
+        "positive_rate": 0.5339,
+        "n_samples": 590,
+        "leakage_warning": false
+      }
+    },
+    "lightgbm_no_status": {
+      "label": "LightGBM (No Club/News Ablation)",
+      "params": {
+        "num_leaves": 15,
+        "learning_rate": 0.03,
+        "min_child_samples": 40,
+        "colsample_bytree": 0.9,
+        "best_iteration": 50
+      },
+      "validation": {
+        "roc_auc": 0.6061,
+        "pr_auc": 0.6556,
+        "top10_precision": 0.75,
+        "top10_recall": 0.1378,
+        "brier_score": 0.2509,
+        "calibration_curve": [
+          {
+            "predicted": 0.3044,
+            "actual": 0.4831
+          },
+          {
+            "predicted": 0.3616,
+            "actual": 0.4382
+          },
+          {
+            "predicted": 0.3999,
+            "actual": 0.4045
+          },
+          {
+            "predicted": 0.4266,
+            "actual": 0.5618
+          },
+          {
+            "predicted": 0.4542,
+            "actual": 0.5909
+          },
+          {
+            "predicted": 0.4825,
+            "actual": 0.6067
+          },
+          {
+            "predicted": 0.519,
+            "actual": 0.618
+          },
+          {
+            "predicted": 0.5916,
+            "actual": 0.7079
+          }
+        ],
+        "positive_rate": 0.5513,
+        "n_samples": 711,
+        "leakage_warning": false
+      },
+      "test": {
+        "roc_auc": 0.6129,
+        "pr_auc": 0.6691,
+        "top10_precision": 0.8136,
+        "top10_recall": 0.1524,
+        "brier_score": 0.2472,
+        "calibration_curve": [
+          {
+            "predicted": 0.3011,
+            "actual": 0.4189
+          },
+          {
+            "predicted": 0.3473,
+            "actual": 0.4189
+          },
+          {
+            "predicted": 0.3852,
+            "actual": 0.5342
+          },
+          {
+            "predicted": 0.4135,
+            "actual": 0.5135
+          },
+          {
+            "predicted": 0.4455,
+            "actual": 0.4459
+          },
+          {
+            "predicted": 0.4759,
+            "actual": 0.5342
+          },
+          {
+            "predicted": 0.5293,
+            "actual": 0.6216
+          },
+          {
+            "predicted": 0.6011,
+            "actual": 0.7838
+          }
+        ],
+        "positive_rate": 0.5339,
+        "n_samples": 590,
+        "leakage_warning": false
+      }
+    }
+  },
+  "limitations": [
+    "Customer table fields (club_member_status, fashion_news_frequency) may reflect end-of-dataset state; compare LightGBM full vs no-status ablation.",
+    "Early 2020 snapshots (2020-01-01, 2020-03-01) overlap COVID-19 retail shifts, which can alter baseline churn rates.",
+    "Prices are scaled dataset values reported as 'revenue units', not real currency.",
+    "If ROC-AUC exceeds 0.95 on real H&M data, treat as suspected leakage and investigate before relying on results."
+  ]
+}

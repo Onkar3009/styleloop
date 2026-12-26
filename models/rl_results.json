@@ -1,0 +1,497 @@
+{
+  "is_simulation": true,
+  "data_source": "simulator_with_synthetic_anchors",
+  "disclaimer": "SIMULATION ONLY: H&M has no offer/discount logs. Profits are simulated discounted revenue units under ml/rl/assumptions.yaml.",
+  "n_states": 54,
+  "n_actions": 4,
+  "action_names": [
+    "nothing",
+    "rec_email",
+    "discount_10",
+    "discount_20"
+  ],
+  "action_labels": [
+    "No Offer",
+    "Recommendation Email",
+    "10% Discount",
+    "20% Discount"
+  ],
+  "assumptions": {
+    "time": {
+      "step_days": 14,
+      "episode_steps": 12,
+      "discount_gamma": 0.92
+    },
+    "economics": {
+      "gross_margin_rate": 0.45,
+      "low_value_order_units": 0.08,
+      "high_value_order_units": 0.22
+    },
+    "contact_costs": {
+      "nothing": 0.0,
+      "rec_email": 0.001,
+      "discount_10": 0.002,
+      "discount_20": 0.002
+    },
+    "discount_rates": {
+      "nothing": 0.0,
+      "rec_email": 0.0,
+      "discount_10": 0.1,
+      "discount_20": 0.2
+    },
+    "base_purchase_prob": [
+      [
+        0.46,
+        0.3,
+        0.14
+      ],
+      [
+        0.28,
+        0.18,
+        0.08
+      ],
+      [
+        0.14,
+        0.08,
+        0.03
+      ]
+    ],
+    "action_lift": {
+      "nothing": 0.0,
+      "rec_email": 0.03,
+      "discount_10": 0.09,
+      "discount_20": 0.14
+    },
+    "fatigue_multiplier": [
+      1.0,
+      0.7,
+      0.35
+    ],
+    "lapsed_lift_multiplier": 0.45,
+    "discount_habit_penalty": {
+      "offers_1": 0.96,
+      "offers_2plus": 0.78
+    },
+    "churn_drift_no_buy": 0.22,
+    "churn_recover_on_buy": 0.45
+  },
+  "main_run": {
+    "lift_multiplier": 1.0,
+    "train_episodes": 8000,
+    "eval_episodes_per_seed": 2000,
+    "n_seeds": 5,
+    "policies": {
+      "q_learning": {
+        "label": "Q-Learning Agent",
+        "mean_profit": 0.0597,
+        "std_profit": 0.00162,
+        "seed_profits": [
+          0.05994,
+          0.06081,
+          0.05732,
+          0.05854,
+          0.06188
+        ]
+      },
+      "never_offer": {
+        "label": "Never Offer",
+        "mean_profit": 0.06137,
+        "std_profit": 0.00129,
+        "seed_profits": [
+          0.06186,
+          0.05912,
+          0.06297,
+          0.06102,
+          0.06191
+        ]
+      },
+      "always_10": {
+        "label": "Always 10% Off",
+        "mean_profit": 0.04824,
+        "std_profit": 0.00131,
+        "seed_profits": [
+          0.04763,
+          0.0464,
+          0.04921,
+          0.04781,
+          0.05017
+        ]
+      },
+      "always_20": {
+        "label": "Always 20% Off",
+        "mean_profit": 0.03734,
+        "std_profit": 0.00082,
+        "seed_profits": [
+          0.0366,
+          0.03638,
+          0.03853,
+          0.03718,
+          0.03803
+        ]
+      },
+      "random": {
+        "label": "Random Policy",
+        "mean_profit": 0.05284,
+        "std_profit": 0.00135,
+        "seed_profits": [
+          0.05156,
+          0.05303,
+          0.055,
+          0.05124,
+          0.05335
+        ]
+      },
+      "high_risk_10": {
+        "label": "10% Off if High Risk",
+        "mean_profit": 0.05844,
+        "std_profit": 0.00139,
+        "seed_profits": [
+          0.05858,
+          0.05593,
+          0.05988,
+          0.05826,
+          0.05956
+        ]
+      }
+    },
+    "action_mix_across_54_states": {
+      "nothing": {
+        "label": "No Offer",
+        "n_states": 32
+      },
+      "rec_email": {
+        "label": "Recommendation Email",
+        "n_states": 10
+      },
+      "discount_10": {
+        "label": "10% Discount",
+        "n_states": 7
+      },
+      "discount_20": {
+        "label": "20% Discount",
+        "n_states": 5
+      }
+    },
+    "winner_key": "never_offer",
+    "winner_label": "Never Offer",
+    "best_baseline_key": "never_offer",
+    "agent_beats_all_baselines": false,
+    "lift_vs_best_baseline_pct": -2.72
+  },
+  "sensitivity": {
+    "lift_minus_50pct": {
+      "lift_multiplier": 0.5,
+      "train_episodes": 8000,
+      "eval_episodes_per_seed": 2000,
+      "n_seeds": 5,
+      "policies": {
+        "q_learning": {
+          "label": "Q-Learning Agent",
+          "mean_profit": 0.05489,
+          "std_profit": 0.00276,
+          "seed_profits": [
+            0.05612,
+            0.05059,
+            0.0531,
+            0.05858,
+            0.05606
+          ]
+        },
+        "never_offer": {
+          "label": "Never Offer",
+          "mean_profit": 0.06137,
+          "std_profit": 0.00129,
+          "seed_profits": [
+            0.06186,
+            0.05912,
+            0.06297,
+            0.06102,
+            0.06191
+          ]
+        },
+        "always_10": {
+          "label": "Always 10% Off",
+          "mean_profit": 0.04002,
+          "std_profit": 0.00151,
+          "seed_profits": [
+            0.04023,
+            0.03726,
+            0.0413,
+            0.03987,
+            0.04144
+          ]
+        },
+        "always_20": {
+          "label": "Always 20% Off",
+          "mean_profit": 0.02732,
+          "std_profit": 0.0011,
+          "seed_profits": [
+            0.02694,
+            0.02562,
+            0.02794,
+            0.02719,
+            0.02893
+          ]
+        },
+        "random": {
+          "label": "Random Policy",
+          "mean_profit": 0.04475,
+          "std_profit": 0.00108,
+          "seed_profits": [
+            0.04393,
+            0.04449,
+            0.04653,
+            0.04347,
+            0.04532
+          ]
+        },
+        "high_risk_10": {
+          "label": "10% Off if High Risk",
+          "mean_profit": 0.05494,
+          "std_profit": 0.00134,
+          "seed_profits": [
+            0.05525,
+            0.05249,
+            0.05647,
+            0.0548,
+            0.05569
+          ]
+        }
+      },
+      "action_mix_across_54_states": {
+        "nothing": {
+          "label": "No Offer",
+          "n_states": 41
+        },
+        "rec_email": {
+          "label": "Recommendation Email",
+          "n_states": 7
+        },
+        "discount_10": {
+          "label": "10% Discount",
+          "n_states": 5
+        },
+        "discount_20": {
+          "label": "20% Discount",
+          "n_states": 1
+        }
+      },
+      "winner_key": "never_offer",
+      "winner_label": "Never Offer",
+      "best_baseline_key": "never_offer",
+      "agent_beats_all_baselines": false,
+      "lift_vs_best_baseline_pct": -10.56
+    },
+    "lift_nominal": {
+      "lift_multiplier": 1.0,
+      "train_episodes": 8000,
+      "eval_episodes_per_seed": 2000,
+      "n_seeds": 5,
+      "policies": {
+        "q_learning": {
+          "label": "Q-Learning Agent",
+          "mean_profit": 0.0597,
+          "std_profit": 0.00162,
+          "seed_profits": [
+            0.05994,
+            0.06081,
+            0.05732,
+            0.05854,
+            0.06188
+          ]
+        },
+        "never_offer": {
+          "label": "Never Offer",
+          "mean_profit": 0.06137,
+          "std_profit": 0.00129,
+          "seed_profits": [
+            0.06186,
+            0.05912,
+            0.06297,
+            0.06102,
+            0.06191
+          ]
+        },
+        "always_10": {
+          "label": "Always 10% Off",
+          "mean_profit": 0.04824,
+          "std_profit": 0.00131,
+          "seed_profits": [
+            0.04763,
+            0.0464,
+            0.04921,
+            0.04781,
+            0.05017
+          ]
+        },
+        "always_20": {
+          "label": "Always 20% Off",
+          "mean_profit": 0.03734,
+          "std_profit": 0.00082,
+          "seed_profits": [
+            0.0366,
+            0.03638,
+            0.03853,
+            0.03718,
+            0.03803
+          ]
+        },
+        "random": {
+          "label": "Random Policy",
+          "mean_profit": 0.05284,
+          "std_profit": 0.00135,
+          "seed_profits": [
+            0.05156,
+            0.05303,
+            0.055,
+            0.05124,
+            0.05335
+          ]
+        },
+        "high_risk_10": {
+          "label": "10% Off if High Risk",
+          "mean_profit": 0.05844,
+          "std_profit": 0.00139,
+          "seed_profits": [
+            0.05858,
+            0.05593,
+            0.05988,
+            0.05826,
+            0.05956
+          ]
+        }
+      },
+      "action_mix_across_54_states": {
+        "nothing": {
+          "label": "No Offer",
+          "n_states": 32
+        },
+        "rec_email": {
+          "label": "Recommendation Email",
+          "n_states": 10
+        },
+        "discount_10": {
+          "label": "10% Discount",
+          "n_states": 7
+        },
+        "discount_20": {
+          "label": "20% Discount",
+          "n_states": 5
+        }
+      },
+      "winner_key": "never_offer",
+      "winner_label": "Never Offer",
+      "best_baseline_key": "never_offer",
+      "agent_beats_all_baselines": false,
+      "lift_vs_best_baseline_pct": -2.72
+    },
+    "lift_plus_50pct": {
+      "lift_multiplier": 1.5,
+      "train_episodes": 8000,
+      "eval_episodes_per_seed": 2000,
+      "n_seeds": 5,
+      "policies": {
+        "q_learning": {
+          "label": "Q-Learning Agent",
+          "mean_profit": 0.07224,
+          "std_profit": 0.00057,
+          "seed_profits": [
+            0.0712,
+            0.07293,
+            0.07245,
+            0.07232,
+            0.07228
+          ]
+        },
+        "never_offer": {
+          "label": "Never Offer",
+          "mean_profit": 0.06137,
+          "std_profit": 0.00129,
+          "seed_profits": [
+            0.06186,
+            0.05912,
+            0.06297,
+            0.06102,
+            0.06191
+          ]
+        },
+        "always_10": {
+          "label": "Always 10% Off",
+          "mean_profit": 0.05749,
+          "std_profit": 0.00127,
+          "seed_profits": [
+            0.05664,
+            0.05586,
+            0.05942,
+            0.05714,
+            0.0584
+          ]
+        },
+        "always_20": {
+          "label": "Always 20% Off",
+          "mean_profit": 0.04753,
+          "std_profit": 0.00139,
+          "seed_profits": [
+            0.04626,
+            0.04566,
+            0.04947,
+            0.04812,
+            0.04816
+          ]
+        },
+        "random": {
+          "label": "Random Policy",
+          "mean_profit": 0.06015,
+          "std_profit": 0.0017,
+          "seed_profits": [
+            0.05837,
+            0.06011,
+            0.06219,
+            0.05814,
+            0.06193
+          ]
+        },
+        "high_risk_10": {
+          "label": "10% Off if High Risk",
+          "mean_profit": 0.0624,
+          "std_profit": 0.00133,
+          "seed_profits": [
+            0.06242,
+            0.06026,
+            0.06421,
+            0.06186,
+            0.06324
+          ]
+        }
+      },
+      "action_mix_across_54_states": {
+        "nothing": {
+          "label": "No Offer",
+          "n_states": 32
+        },
+        "rec_email": {
+          "label": "Recommendation Email",
+          "n_states": 5
+        },
+        "discount_10": {
+          "label": "10% Discount",
+          "n_states": 6
+        },
+        "discount_20": {
+          "label": "20% Discount",
+          "n_states": 11
+        }
+      },
+      "winner_key": "q_learning",
+      "winner_label": "Q-Learning Agent",
+      "best_baseline_key": "high_risk_10",
+      "agent_beats_all_baselines": true,
+      "lift_vs_best_baseline_pct": 15.77
+    }
+  },
+  "limitations": [
+    "All action lifts, fatigue decay, discount-habit penalties, margins, and contact costs are stated assumptions, not causal estimates from A/B tests.",
+    "Tabular Q-learning discretizes continuous churn risk, recency, and customer value into 54 buckets.",
+    "Use sensitivity results (-50% and +50% lifts) to judge robustness before trusting any policy."
+  ]
+}

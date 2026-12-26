@@ -77,12 +77,12 @@ def seed_database(
         emb_map: dict[str, np.ndarray] = {}
         if emb_npz.exists():
             z = np.load(str(emb_npz), allow_pickle=False)
-            for aid, vec in zip(z["article_ids"].tolist(), z["embeddings"]):
+            for aid, vec in zip(z["article_ids"].tolist(), z["embeddings"], strict=True):
                 emb_map[str(aid)] = vec.astype(np.float32)
 
         art_ids = articles["article_id"].tolist()
         pop_scores = compute_recent_popularity(tx, TEST_SNAPSHOT, art_ids, window_days=30)
-        pop_map = {aid: float(p) for aid, p in zip(art_ids, pop_scores)}
+        pop_map = {aid: float(p) for aid, p in zip(art_ids, pop_scores, strict=True)}
 
         products_objs = []
         emb_rows = []
@@ -165,7 +165,7 @@ def seed_database(
         rec_objs = []
         rng_offers = np.random.default_rng(42)
 
-        for cust_obj, (_, row) in zip(cust_objs, feats_df.iterrows()):
+        for cust_obj, (_, row) in zip(cust_objs, feats_df.iterrows(), strict=True):
             ext_id = cust_obj.external_key
             offers_lately = int(rng_offers.choice([0, 0, 1, 2]))
             raw_feat = {

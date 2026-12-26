@@ -219,15 +219,16 @@ def train_and_export_vision(
     # Export to ONNX with two outputs: logits and 512-d L2-normalized embedding
     onnx_path = out / "vision_model.onnx"
     dummy = torch.randn(1, 3, image_size, image_size)
-    torch.onnx.export(
-        chosen,
-        dummy,
-        str(onnx_path),
-        input_names=["image"],
-        output_names=["logits", "embedding"],
-        dynamic_axes={"image": {0: "batch"}, "logits": {0: "batch"}, "embedding": {0: "batch"}},
-        opset_version=17,
-    )
+    export_kwargs: dict[str, Any] = {
+        "input_names": ["image"],
+        "output_names": ["logits", "embedding"],
+        "dynamic_axes": {"image": {0: "batch"}, "logits": {0: "batch"}, "embedding": {0: "batch"}},
+        "opset_version": 17,
+    }
+    try:
+        torch.onnx.export(chosen, dummy, str(onnx_path), dynamo=False, **export_kwargs)
+    except TypeError:
+        torch.onnx.export(chosen, dummy, str(onnx_path), **export_kwargs)
 
     # Verify ONNX matches PyTorch outputs numerically
     with torch.no_grad():

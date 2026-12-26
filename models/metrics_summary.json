@@ -1,0 +1,675 @@
+{
+  "data_source": "synthetic_demo",
+  "is_real_hm_data": false,
+  "banner": "Demo Mode: Models trained on clearly-labeled synthetic fixtures. Real H&M Kaggle notebooks are ready in notebooks/.",
+  "fixtures_stats": {
+    "articles": 120,
+    "product_codes": 60,
+    "customers": 800,
+    "transactions": 8787,
+    "images": 120
+  },
+  "churn_summary": {
+    "lightgbm_full_test": {
+      "roc_auc": 0.6126,
+      "pr_auc": 0.6639,
+      "top10_precision": 0.7797,
+      "top10_recall": 0.146,
+      "brier_score": 0.2501,
+      "calibration_curve": [
+        {
+          "predicted": 0.3779,
+          "actual": 0.4459
+        },
+        {
+          "predicted": 0.4124,
+          "actual": 0.413
+        },
+        {
+          "predicted": 0.426,
+          "actual": 0.5312
+        },
+        {
+          "predicted": 0.4338,
+          "actual": 0.5077
+        },
+        {
+          "predicted": 0.4447,
+          "actual": 0.4324
+        },
+        {
+          "predicted": 0.4584,
+          "actual": 0.5616
+        },
+        {
+          "predicted": 0.4816,
+          "actual": 0.6622
+        },
+        {
+          "predicted": 0.5142,
+          "actual": 0.7432
+        }
+      ],
+      "positive_rate": 0.5339,
+      "n_samples": 590,
+      "leakage_warning": false
+    },
+    "lightgbm_no_status_test": {
+      "roc_auc": 0.6129,
+      "pr_auc": 0.6691,
+      "top10_precision": 0.8136,
+      "top10_recall": 0.1524,
+      "brier_score": 0.2472,
+      "calibration_curve": [
+        {
+          "predicted": 0.3011,
+          "actual": 0.4189
+        },
+        {
+          "predicted": 0.3473,
+          "actual": 0.4189
+        },
+        {
+          "predicted": 0.3852,
+          "actual": 0.5342
+        },
+        {
+          "predicted": 0.4135,
+          "actual": 0.5135
+        },
+        {
+          "predicted": 0.4455,
+          "actual": 0.4459
+        },
+        {
+          "predicted": 0.4759,
+          "actual": 0.5342
+        },
+        {
+          "predicted": 0.5293,
+          "actual": 0.6216
+        },
+        {
+          "predicted": 0.6011,
+          "actual": 0.7838
+        }
+      ],
+      "positive_rate": 0.5339,
+      "n_samples": 590,
+      "leakage_warning": false
+    },
+    "logistic_test": {
+      "roc_auc": 0.5934,
+      "pr_auc": 0.6415,
+      "top10_precision": 0.7458,
+      "top10_recall": 0.1397,
+      "brier_score": 0.2495,
+      "calibration_curve": [
+        {
+          "predicted": 0.2532,
+          "actual": 0.3378
+        },
+        {
+          "predicted": 0.3434,
+          "actual": 0.527
+        },
+        {
+          "predicted": 0.3928,
+          "actual": 0.5479
+        },
+        {
+          "predicted": 0.4315,
+          "actual": 0.5541
+        },
+        {
+          "predicted": 0.4661,
+          "actual": 0.527
+        },
+        {
+          "predicted": 0.5058,
+          "actual": 0.4795
+        },
+        {
+          "predicted": 0.5465,
+          "actual": 0.5541
+        },
+        {
+          "predicted": 0.6071,
+          "actual": 0.7432
+        }
+      ],
+      "positive_rate": 0.5339,
+      "n_samples": 590,
+      "leakage_warning": false
+    },
+    "recency_test": {
+      "roc_auc": 0.4507,
+      "pr_auc": 0.4939,
+      "top10_precision": 0.4237,
+      "top10_recall": 0.0794,
+      "brier_score": 0.2571,
+      "calibration_curve": [
+        {
+          "predicted": 0.4272,
+          "actual": 0.5733
+        },
+        {
+          "predicted": 0.4361,
+          "actual": 0.5455
+        },
+        {
+          "predicted": 0.4434,
+          "actual": 0.6056
+        },
+        {
+          "predicted": 0.4497,
+          "actual": 0.6081
+        },
+        {
+          "predicted": 0.4545,
+          "actual": 0.4658
+        },
+        {
+          "predicted": 0.4584,
+          "actual": 0.5125
+        },
+        {
+          "predicted": 0.462,
+          "actual": 0.5652
+        },
+        {
+          "predicted": 0.4644,
+          "actual": 0.3944
+        }
+      ],
+      "positive_rate": 0.5339,
+      "n_samples": 590,
+      "leakage_warning": false
+    },
+    "majority_test": {
+      "roc_auc": 0.5,
+      "pr_auc": 0.5339,
+      "top10_precision": 0.5593,
+      "top10_recall": 0.1048,
+      "brier_score": 0.2554,
+      "calibration_curve": [
+        {
+          "predicted": 0.4527,
+          "actual": 0.5339
+        }
+      ],
+      "positive_rate": 0.5339,
+      "n_samples": 590,
+      "leakage_warning": false
+    }
+  },
+  "vision_summary": {
+    "chosen_model": "finetuned_resnet18",
+    "pretrained_weights": false,
+    "majority_test": {
+      "accuracy": 0.0833,
+      "macro_f1": 0.0128,
+      "n_samples": 24
+    },
+    "frozen_test": {
+      "accuracy": 0.1667,
+      "macro_f1": 0.1144,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "n_samples": 24
+    },
+    "finetuned_test": {
+      "accuracy": 0.9583,
+      "macro_f1": 0.9556,
+      "confusion_matrix": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      "n_samples": 24
+    },
+    "onnx_parity": {
+      "max_abs_diff_logits": 1.88e-06,
+      "max_abs_diff_embedding": 2.8e-07,
+      "embedding_l2_norm": 1.0,
+      "passed": true
+    }
+  },
+  "recommender_summary": {
+    "best_alpha_visual": 1.0,
+    "beats_popularity_baseline": true,
+    "test": {
+      "popularity_7d_baseline": {
+        "label": "Most Popular (Last 7 Days)",
+        "n_users": 180,
+        "hit_rate_at_12": 0.1556,
+        "map_at_12": 0.0186
+      },
+      "visual_only": {
+        "label": "Visual Similarity Only",
+        "n_users": 180,
+        "hit_rate_at_12": 0.4056,
+        "map_at_12": 0.0643
+      },
+      "hybrid_tuned": {
+        "label": "Hybrid (alpha=1.00 visual)",
+        "n_users": 180,
+        "hit_rate_at_12": 0.4056,
+        "map_at_12": 0.0643
+      }
+    }
+  },
+  "rl_summary": {
+    "is_simulation": true,
+    "winner_label": "Never Offer",
+    "agent_beats_all_baselines": false,
+    "lift_vs_best_baseline_pct": -2.72,
+    "main_policies": {
+      "q_learning": {
+        "label": "Q-Learning Agent",
+        "mean_profit": 0.0597,
+        "std_profit": 0.00162,
+        "seed_profits": [
+          0.05994,
+          0.06081,
+          0.05732,
+          0.05854,
+          0.06188
+        ]
+      },
+      "never_offer": {
+        "label": "Never Offer",
+        "mean_profit": 0.06137,
+        "std_profit": 0.00129,
+        "seed_profits": [
+          0.06186,
+          0.05912,
+          0.06297,
+          0.06102,
+          0.06191
+        ]
+      },
+      "always_10": {
+        "label": "Always 10% Off",
+        "mean_profit": 0.04824,
+        "std_profit": 0.00131,
+        "seed_profits": [
+          0.04763,
+          0.0464,
+          0.04921,
+          0.04781,
+          0.05017
+        ]
+      },
+      "always_20": {
+        "label": "Always 20% Off",
+        "mean_profit": 0.03734,
+        "std_profit": 0.00082,
+        "seed_profits": [
+          0.0366,
+          0.03638,
+          0.03853,
+          0.03718,
+          0.03803
+        ]
+      },
+      "random": {
+        "label": "Random Policy",
+        "mean_profit": 0.05284,
+        "std_profit": 0.00135,
+        "seed_profits": [
+          0.05156,
+          0.05303,
+          0.055,
+          0.05124,
+          0.05335
+        ]
+      },
+      "high_risk_10": {
+        "label": "10% Off if High Risk",
+        "mean_profit": 0.05844,
+        "std_profit": 0.00139,
+        "seed_profits": [
+          0.05858,
+          0.05593,
+          0.05988,
+          0.05826,
+          0.05956
+        ]
+      }
+    }
+  }
+}

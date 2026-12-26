@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import math
 from collections import Counter
 from contextlib import asynccontextmanager
@@ -72,8 +73,8 @@ async def lifespan(app: FastAPI):
                 ml.median_60d_spend = float(np.median(spends))
         finally:
             db.close()
-    except Exception:
-        pass
+    except Exception as exc:  # noqa: BLE001
+        logging.getLogger(__name__).warning("Could not cache median 60d spend at startup: %s", exc)
     yield
 
 
@@ -474,8 +475,10 @@ async def classify_product_image(
                 raise HTTPException(status_code=400, detail="Invalid image format. Only JPEG, PNG, and WEBP are allowed.")
             im.load()
             rgb_copy = im.convert("RGB")
-    except (UnidentifiedImageError, OSError):
-        raise HTTPException(status_code=400, detail="Uploaded bytes could not be decoded as a valid image.")
+    except (UnidentifiedImageError, OSError) as exc:
+        raise HTTPException(
+            status_code=400, detail="Uploaded bytes could not be decoded as a valid image."
+        ) from exc
 
     pred = ml.vision_svc.predict(rgb_copy)
     ids, mat, by_id = _load_embedding_matrix(db)

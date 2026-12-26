@@ -47,7 +47,7 @@ def evaluate_predictions(y_true: np.ndarray, y_prob: np.ndarray, n_bins: int = 8
     prob_true, prob_pred = calibration_curve(y_true, y_prob, n_bins=n_bins, strategy="quantile")
     cal_points = [
         {"predicted": round(float(p), 4), "actual": round(float(t), 4)}
-        for p, t in zip(prob_pred, prob_true)
+        for p, t in zip(prob_pred, prob_true, strict=True)
     ]
 
     return {
@@ -240,7 +240,7 @@ def train_and_export_churn(
     # Feature importances (gain)
     gains = lgb_all.feature_importance(importance_type="gain")
     feat_imp = sorted(
-        [{"feature": f, "gain": round(float(g), 2)} for f, g in zip(ALL_FEATURES, gains)],
+        [{"feature": f, "gain": round(float(g), 2)} for f, g in zip(ALL_FEATURES, gains, strict=True)],
         key=lambda x: x["gain"],
         reverse=True,
     )

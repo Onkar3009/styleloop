@@ -1,0 +1,65 @@
+{
+  "data_source": "synthetic_demo",
+  "val_snapshot": "2020-03-01",
+  "test_snapshot": "2020-07-01",
+  "horizon_days": 30,
+  "best_alpha_visual": 1.0,
+  "validation_sweep": [
+    {
+      "alpha_visual": 0.0,
+      "n_users": 184,
+      "hit_rate_at_12": 0.212,
+      "map_at_12": 0.0349
+    },
+    {
+      "alpha_visual": 0.25,
+      "n_users": 184,
+      "hit_rate_at_12": 0.1902,
+      "map_at_12": 0.0369
+    },
+    {
+      "alpha_visual": 0.5,
+      "n_users": 184,
+      "hit_rate_at_12": 0.1902,
+      "map_at_12": 0.0369
+    },
+    {
+      "alpha_visual": 0.75,
+      "n_users": 184,
+      "hit_rate_at_12": 0.1957,
+      "map_at_12": 0.0384
+    },
+    {
+      "alpha_visual": 1.0,
+      "n_users": 184,
+      "hit_rate_at_12": 0.3641,
+      "map_at_12": 0.0603
+    }
+  ],
+  "test": {
+    "popularity_7d_baseline": {
+      "label": "Most Popular (Last 7 Days)",
+      "n_users": 180,
+      "hit_rate_at_12": 0.1556,
+      "map_at_12": 0.0186
+    },
+    "visual_only": {
+      "label": "Visual Similarity Only",
+      "n_users": 180,
+      "hit_rate_at_12": 0.4056,
+      "map_at_12": 0.0643
+    },
+    "hybrid_tuned": {
+      "label": "Hybrid (alpha=1.00 visual)",
+      "n_users": 180,
+      "hit_rate_at_12": 0.4056,
+      "map_at_12": 0.0643
+    }
+  },
+  "beats_popularity_baseline": true,
+  "honest_note": "Hybrid beat the last-week popularity baseline on test MAP@12.",
+  "limitations": [
+    "Excludes already-owned items, which lowers raw repeat-purchase hits compared with unrestricted recommenders.",
+    "7-day popularity can be sparse on small synthetic fixtures (falls back to 30-day only if 7-day window is completely empty)."
+  ]
+}

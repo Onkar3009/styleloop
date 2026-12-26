@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 import numpy as np
 
@@ -204,5 +205,5 @@ if __name__ == "__main__":
     res = train_and_export_rl()
     main = res["main_run"]
     print(f"RL complete. Winner: {main['winner_label']} | Agent wins: {main['agent_beats_all_baselines']}")
-    for k, v in main["policies"].items():
+    for _k, v in main["policies"].items():
         print(f"  {v['label']:24s} mean={v['mean_profit']:.5f} std={v['std_profit']:.5f}")
