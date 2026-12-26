@@ -177,7 +177,7 @@ def generate_fixtures(
         dept = DEPARTMENTS[cat]
         p_code = f"P{1000 + p_idx:04d}"
         chosen_colors = rng.choice(len(COLOR_PALETTES), size=2, replace=False)
-        for v_idx, c_idx in enumerate(chosen_colors):
+        for _v_idx, c_idx in enumerate(chosen_colors):
             color_name, rgb = COLOR_PALETTES[int(c_idx)]
             aid = f"{article_id:06d}"
             article_id += 1
