@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: styleloop-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: ALLOWED_ORIGIN
+        sync: false
+      - key: DATA_MODE
+        value: demo
+      - key: MODELS_DIR
+        value: /app/models
+      - key: MAX_UPLOAD_MB
+        value: "5"
+      - key: MAX_SIM_EPISODES
+        value: "2000"
+      - key: MAX_SIM_SEEDS
+        value: "5"

@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.venv-train/
+.venv-backend/
+venv/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# Secrets & environment
+.env
+.env.*
+!.env.example
+kaggle.json
+access_token
+*.pem
+*.key
+
+# Raw datasets, real customer rows, and downloaded product images
+data/
+raw_data/
+*.zip
+*.tar.gz
+*.parquet
+hm_images/
+images/
+# Block CSVs globally, except our tiny clearly-named synthetic test fixtures
+*.csv
+!tests/fixtures/synthetic_*.csv
+# Block images globally, except tiny clearly-named synthetic test fixtures
+*.jpg
+*.jpeg
+*.png
+*.webp
+!tests/fixtures/synthetic_images/*.png
+!docs/screenshots/*.png
+
+# Local DBs and scratch artifacts
+*.db
+*.sqlite
+*.sqlite3
+*.log
+.DS_Store
+Thumbs.db
