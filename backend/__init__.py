@@ -1,0 +1,1 @@
+"""StyleLoop FastAPI backend package."""
