@@ -42,7 +42,7 @@ jobs:
       - name: Secret & forbidden file check
         run: |
           echo "Checking tracked files for secrets or real datasets..."
-          ! git ls-files | grep -E '(\.env$|\.pem$|\.key$|kaggle\.json$|transactions_train\.csv|articles\.csv|customers\.csv)'
+          ! git ls-files | grep -E '(\.env$|\.pem$|\.key$|(^|/)kaggle\.json$|(^|/)(transactions_train|articles|customers)\.csv$)'
           ! git grep -nE '(postgres(ql)?://[^"'"'"' ]+:[^"'"'"' ]+@|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}|KGAT_[A-Za-z0-9]+)' -- ':!.github/workflows/ci.yml' ':!README.md'
 
   frontend-build:
