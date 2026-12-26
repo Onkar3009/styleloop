@@ -12,3 +12,6 @@ ignore = [
     "B008",  # FastAPI Depends/Query/File defaults are intentional framework syntax
     "E501",  # Allow slightly longer prose strings/SQL lines without awkward wrapping
 ]
+
+[tool.ruff.lint.isort]
+known-first-party = ["backend", "ml"]
