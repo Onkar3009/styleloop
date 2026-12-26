@@ -1,0 +1,59 @@
+# StyleLoop RL Offer-Selection Simulator Assumptions
+# IMPORTANT: The H&M dataset contains NO offer, email, or discount history.
+# Every number below is an explicit, editable modeling assumption for simulation ONLY.
+
+time:
+  step_days: 14          # 1 RL step = 2 weeks
+  episode_steps: 12      # 1 episode = 24 weeks (~6 months)
+  discount_gamma: 0.92   # Future reward discount factor per 2-week step
+
+economics:
+  gross_margin_rate: 0.45       # Assumed 45% gross margin on full-price revenue units
+  low_value_order_units: 0.08   # Typical 2-week basket revenue units for low-value customer
+  high_value_order_units: 0.22  # Typical 2-week basket revenue units for high-value customer
+
+contact_costs:
+  nothing: 0.000         # Zero cost to send nothing
+  rec_email: 0.001       # Negligible email/personalization ops cost (revenue units)
+  discount_10: 0.002     # Campaign delivery + promo handling cost (revenue units)
+  discount_20: 0.002     # Campaign delivery + promo handling cost (revenue units)
+
+discount_rates:
+  nothing: 0.0
+  rec_email: 0.0
+  discount_10: 0.10      # 10% off item price (paid out of margin!)
+  discount_20: 0.20      # 20% off item price (paid out of margin!)
+
+# Base 2-week purchase probability derived from churn-risk bucket x recency bucket.
+# Rows = churn risk (0=low, 1=mid, 2=high), Cols = recency (0=recent, 1=cooling, 2=lapsed).
+base_purchase_prob:
+  - [0.46, 0.30, 0.14]   # Low churn risk
+  - [0.28, 0.18, 0.08]   # Medium churn risk
+  - [0.14, 0.08, 0.03]   # High churn risk (lapsed customers are hard to win back)
+
+# Assumed absolute lift in 2-week purchase probability from each action (multiplied by sensitivity factor).
+action_lift:
+  nothing: 0.00
+  rec_email: 0.03        # Gentle relevance lift without margin loss
+  discount_10: 0.09      # Moderate incentive lift
+  discount_20: 0.14      # Larger lift, but steeper margin hit
+
+# Fatigue multiplier applied to action lift when customer received recent offers.
+# Index = offers_lately bucket (0, 1, 2+).
+fatigue_multiplier:
+  - 1.00                 # Fresh customer (no recent offers)
+  - 0.70                 # 1 recent offer reduces marginal lift by 30%
+  - 0.35                 # 2+ recent offers strongly fatigue the customer (-65%)
+
+# Extra difficulty winning back lapsed customers (recency == 2) even with promos.
+lapsed_lift_multiplier: 0.45
+
+# Discount conditioning penalty: if customer received 2+ offers lately, their full-price
+# purchase chance (under 'nothing' or 'rec_email') drops because they wait for coupons.
+discount_habit_penalty:
+  offers_1: 0.96
+  offers_2plus: 0.78
+
+# Probability that the customer becomes inactive/churned naturally after a step without buying.
+churn_drift_no_buy: 0.22
+churn_recover_on_buy: 0.45
